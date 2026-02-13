@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>紘大へ ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    position: relative;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background-color: white;
+    color: #ff4f81;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.15);
+}
+
+.message {
+    margin-top: 30px;
+    font-size: 20px;
+    line-height: 1.9;
+    opacity: 0;
+    transition: opacity 2s ease;
+    white-space: pre-line;
+}
+
+.show {
+    opacity: 1;
+}
+
+.reaction {
+    font-size: 22px;
+    margin-bottom: 20px;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+.showReaction {
+    opacity: 1;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="question">紘大、Be My Valentine? 💖</h1>
+    <button id="yesBtn" onclick="startValentine()">Yes 💕</button>
+
+    <div id="reaction" class="reaction">
+        I knew you'd say yes 😌💗
+    </div>
+
+    <div id="valentineMessage" class="message">
+いつもありがとうございます。
+3回目のバレンタインも一緒に居てくれることも！
+
+何回も別れてって言っても、諦めないこともうるさいけど、本当に嬉しいよ。
+
+永遠まで、次の人生もあれば、いつも隣に居てくれる人は紘大ならいいなって。
+
+あいちってるな
+スウイスウイより
+    </div>
+</div>
+
+<audio id="bgMusic" src="your-music.mp3"></audio>
+
+<script>
+function startValentine() {
+    document.getElementById("yesBtn").style.display = "none";
+    document.getElementById("reaction").classList.add("showReaction");
+
+    setTimeout(function() {
+        document.getElementById("valentineMessage").classList.add("show");
+    }, 1500);
+
+    document.getElementById("bgMusic").play();
+
+    createHearts();
+}
+
+function createHearts() {
+    setInterval(function() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
